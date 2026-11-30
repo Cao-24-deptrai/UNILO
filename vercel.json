@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/uniqlo_lifewear_my_culture_event_microsite.html"
+    }
+  ]
+}

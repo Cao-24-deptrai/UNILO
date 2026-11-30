@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIQLO | LIFEWEAR – MY CULTURE (13/03/2027)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <!-- QRCode.js CDN for live QR Modal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            uqRed: '#E60012',
+            uqRedDark: '#C4000F',
+            uqCream: '#FAF6F0',
+            uqBorder: '#E8E2D9',
+            uqCharcoal: '#1A1A1A',
+            uqMuted: '#595550',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #1A1A1A;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .uq-square {
+      width: 32px;
+      height: 32px;
+      background-color: #E60012;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+    .ribbon-flow {
+      pointer-events: none;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC5;
+      border-radius: 9999px;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+    /* Smooth transition for UTme T-shirt preview */
+    #tshirt-motif-container {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="pb-20 md:pb-0">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-uqBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Lockup -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="flex items-center gap-1">
+          <div class="uq-square text-[9px] rounded-[2px]">
+            <span>ユニ</span>
+            <span>クロ</span>
+          </div>
+          <div class="uq-square text-[9px] rounded-[2px]">
+            <span>UNI</span>
+            <span>QLO</span>
+          </div>
+        </div>
+        <div class="hidden sm:flex flex-col leading-tight border-l border-uqBorder pl-2.5">
+          <span class="font-display font-extrabold italic text-xs tracking-wider text-uqRed uppercase">LIFEWEAR – MY CULTURE</span>
+          <span class="text-[11px] text-uqMuted font-medium" data-i18n="headerSub">13/03/2027 • UNIQLO Đồng Khởi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-uqMuted">
+        <a href="#story" class="hover:text-uqRed transition" data-i18n="navStory">Chiến dịch</a>
+        <a href="#guests" class="hover:text-uqRed transition" data-i18n="navGuests">Khách mời</a>
+        <a href="#schedule" class="hover:text-uqRed transition" data-i18n="navSchedule">Lịch trình</a>
+        <a href="#utme" class="hover:text-uqRed transition" data-i18n="navUtme">UTme!</a>
+        <a href="#minigame" class="hover:text-uqRed transition" data-i18n="navMinigame">Mini-game</a>
+      </nav>
+
+      <!-- Right Controls: Language Toggle + Check-in Pill -->
+      <div class="flex items-center gap-2">
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-full border border-uqBorder bg-uqCream hover:border-uqRed text-xs font-bold text-uqCharcoal transition flex items-center gap-1" aria-label="Switch language">
+          <span id="langVi" class="text-uqRed">VI</span>
+          <span class="text-uqBorder">/</span>
+          <span id="langEn" class="text-uqMuted">EN</span>
+        </button>
+        <button onclick="openModal('checkinModal')" class="px-3.5 py-1.5 rounded-full bg-uqRed hover:bg-uqRedDark text-white text-xs sm:text-sm font-semibold transition shadow-sm" data-i18n="btnCheckinShort">
+          Check-in
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <!-- Subtle Flowing Red Ribbon Background SVG -->
+    <svg class="ribbon-flow absolute -top-10 -right-16 w-72 sm:w-96 opacity-15 text-uqRed" viewBox="0 0 400 300" fill="none">
+      <path d="M-20 260 C 80 180, 140 240, 230 140 C 310 50, 350 90, 420 20" stroke="currentColor" stroke-width="18" stroke-linecap="round"/>
+      <path d="M10 290 C 120 220, 180 260, 270 160 C 340 80, 380 110, 440 50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+      <!-- Top Event Badge -->
+      <div class="flex justify-center mb-4">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-uqBorder text-[11px] sm:text-xs font-bold tracking-wider uppercase text-uqRed shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-uqRed animate-pulse"></span>
+          <span data-i18n="heroBadge">SỰ KIỆN TRẢI NGHIỆM ĐẶC BIỆT • 13/03/2027</span>
+        </span>
+      </div>
+
+      <!-- Display Title & Main Slogan -->
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <h1 class="font-display font-extrabold italic text-4xl sm:text-5xl md:text-6xl tracking-tight text-uqRed uppercase leading-[1.08] mb-3">
+          LIFEWEAR – MY CULTURE
+        </h1>
+        <p class="text-base sm:text-xl font-semibold text-uqCharcoal mb-2" data-i18n="heroSlogan">
+          “Từ trang phục đơn giản đến dấu ấn văn hóa Việt”
+        </p>
+        <p class="text-sm text-uqMuted max-w-xl mx-auto" data-i18n="heroDesc">
+          Khám phá BST UTme! “Dân Gian Ký Sự”, tự tay thiết kế áo thun mang bản sắc cá nhân và giao lưu trực tiếp cùng Quỳnh Anh Shyn & Họa sĩ Chung Phạm.
+        </p>
+      </div>
+
+      <!-- KEY VISUAL COMPOSITION CARD -->
+      <div class="relative bg-white rounded-3xl border border-uqBorder shadow-sm overflow-hidden mb-8 p-5 sm:p-8">
+        <!-- Cream Inner Canvas -->
+        <div class="relative bg-uqCream rounded-2xl border border-uqBorder/70 py-8 px-4 sm:py-10 sm:px-8 overflow-hidden">
+          <!-- Flowing Red Ribbon Line Connecting Motifs -->
+          <svg class="ribbon-flow absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 800 320" fill="none">
+            <path d="M-20 220 C 120 120, 240 240, 400 160 C 560 80, 680 200, 820 100" stroke="#E60012" stroke-width="2.5" stroke-opacity="0.35"/>
+            <path d="M-20 110 C 150 220, 280 80, 400 175 C 520 270, 660 120, 820 210" stroke="#E60012" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.25"/>
+          </svg>
+
+          <!-- Composition Grid: Left Motif | Center T-Shirt | Right Motifs -->
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 items-center gap-6">
+            <!-- Left: Water Puppetry SVG -->
+            <div class="flex sm:flex-col items-center justify-center gap-3 text-center">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/90 border border-uqBorder flex items-center justify-center p-3 shadow-xs">
+                <!-- Minimalist Red-line Water Puppetry SVG -->
+                <svg viewBox="0 0 80 80" class="w-full h-full text-uqRed" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Pavilion Roof -->
+                  <path d="M12 28 L40 12 L68 28" />
+                  <path d="M18 28 L62 28" />
+                  <path d="M24 28 V42 M56 28 V42" />
+                  <!-- Puppet Character -->
+                  <circle cx="40" cy="37" r="6" />
+                  <path d="M33 46 Q40 42 47 46 L49 56 H31 Z" />
+                  <path d="M31 48 L22 44 M49 48 L58 44" />
+                  <!-- Water Ripples -->
+                  <path d="M14 62 Q27 57 40 62 T66 62" />
+                  <path d="M22 69 Q31 65 40 69 T58 69" />
+                </svg>
+              </div>
+              <div class="text-left sm:text-center">
+                <span class="block text-xs font-bold text-uqRed uppercase tracking-wide" data-i18n="motif1Title">Múa rối nước</span>
+                <span class="block text-[11px] text-uqMuted" data-i18n="motif1Sub">Nghệ thuật dân gian</span>
+              </div>
+            </div>
+
+            <!-- Center: White UNIQLO T-Shirt -->
+            <div class="flex flex-col items-center justify-center">
+              <div class="relative w-44 h-48 sm:w-52 sm:h-56 flex items-center justify-center">
+                <svg viewBox="0 0 220 240" class="w-full h-full drop-shadow-md" fill="none">
+                  <!-- Shirt Body -->
+                  <path d="M68 22 C82 36, 138 36, 152 22 L182 34 L210 82 L176 102 L162 80 L162 218 C162 222, 158 226, 154 226 L66 226 C62 226, 58 222, 58 218 L58 80 L44 102 L10 82 L38 34 L68 22 Z" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="2.5"/>
+                  <!-- Collar Ribbing -->
+                  <path d="M72 24 C86 42, 134 42, 148 24" stroke="#E2DCD3" stroke-width="2" fill="none"/>
+                  <!-- Red UNIQLO Square Logo -->
+                  <rect x="96" y="72" width="28" height="28" rx="2" fill="#E60012"/>
+                  <text x="110" y="84" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">UNI</text>
+                  <text x="110" y="95" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">QLO</text>
+                  <!-- Campaign Lockup on Shirt -->
+                  <text x="110" y="122" text-anchor="middle" fill="#E60012" font-size="11.5" font-weight="800" font-style="italic" font-family="Plus Jakarta Sans, sans-serif">LIFEWEAR –</text>
+                  <text x="110" y="137" text-anchor="middle" fill="#E60012" font-size="11.5" font-weight="800" font-style="italic" font-family="Plus Jakarta Sans, sans-serif">MY CULTURE</text>
+                </svg>
+              </div>
+              <span class="mt-1 inline-block px-2.5 py-0.5 rounded-full bg-white border border-uqBorder text-[11px] font-semibold text-uqMuted">
+                UTme! “Dân Gian Ký Sự”
+              </span>
+            </div>
+
+            <!-- Right: Shoulder Poles & Cyclo SVGs -->
+            <div class="flex sm:flex-col items-center justify-center gap-4">
+              <!-- Shoulder Poles -->
+              <div class="flex items-center gap-2.5">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/90 border border-uqBorder flex items-center justify-center p-2.5 shadow-xs">
+                  <svg viewBox="0 0 80 80" class="w-full h-full text-uqRed" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Bamboo Pole -->
+                    <path d="M12 30 Q40 20 68 30" />
+                    <!-- Left Basket -->
+                    <path d="M18 29 L12 52 M18 29 L26 52" />
+                    <path d="M10 52 H28 L25 63 H13 Z" />
+                    <!-- Right Basket -->
+                    <path d="M62 29 L54 52 M62 29 L68 52" />
+                    <path d="M52 52 H70 L67 63 H55 Z" />
+                    <!-- Conical Hat (Nón lá) -->
+                    <path d="M31 24 L40 12 L49 24 Z" />
+                    <path d="M40 26 V58" stroke-dasharray="2 3"/>
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <span class="block text-xs font-bold text-uqRed uppercase tracking-wide" data-i18n="motif2Title">Đôi quang gánh</span>
+                  <span class="block text-[11px] text-uqMuted" data-i18n="motif2Sub">Đời sống đường phố</span>
+                </div>
+              </div>
+
+              <!-- Cyclo -->
+              <div class="flex items-center gap-2.5">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/90 border border-uqBorder flex items-center justify-center p-2.5 shadow-xs">
+                  <svg viewBox="0 0 80 80" class="w-full h-full text-uqRed" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Canopy & Seat -->
+                    <path d="M16 32 Q24 18 38 22 L38 46 H20 Z" />
+                    <path d="M18 46 L14 54 H38" />
+                    <!-- Frame to Rear -->
+                    <path d="M38 46 L54 40 L60 56" />
+                    <path d="M46 34 H56" />
+                    <!-- Front Wheel -->
+                    <circle cx="26" cy="58" r="10" />
+                    <circle cx="26" cy="58" r="2" />
+                    <!-- Rear Wheel -->
+                    <circle cx="60" cy="58" r="10" />
+                    <circle cx="60" cy="58" r="2" />
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <span class="block text-xs font-bold text-uqRed uppercase tracking-wide" data-i18n="motif3Title">Xe xích lô</span>
+                  <span class="block text-[11px] text-uqMuted" data-i18n="motif3Sub">Văn hóa đô thị Việt</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK EVENT INFO STRIP (3 Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-8">
+        <div class="bg-white rounded-2xl border border-uqBorder p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-uqRed/10 text-uqRed flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-uqMuted" data-i18n="infoTimeLabel">Thời gian</p>
+            <p class="text-sm font-bold text-uqCharcoal" data-i18n="infoTimeVal">Thứ Bảy, 13/03/2027</p>
+            <p class="text-xs text-uqMuted">08:00 – 21:00</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-uqBorder p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-uqRed/10 text-uqRed flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-uqMuted" data-i18n="infoLocLabel">Địa điểm</p>
+            <p class="text-sm font-bold text-uqCharcoal">UNIQLO Đồng Khởi</p>
+            <p class="text-xs text-uqMuted" data-i18n="infoLocVal">Parkson Saigontourist Plaza, Q.1, TP.HCM</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-uqBorder p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-uqRed/10 text-uqRed flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6"/><path d="M4 12V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"/><path d="M12 12v8M12 4v8"/></svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-uqMuted" data-i18n="infoEntryLabel">Vé vào cửa</p>
+            <p class="text-sm font-bold text-uqRed" data-i18n="infoEntryVal">Miễn phí tham gia</p>
+            <p class="text-xs text-uqMuted" data-i18n="infoEntrySub">Mở cửa tự do cho tất cả khách hàng</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIMARY CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button onclick="openModal('checkinModal')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-uqRed hover:bg-uqRedDark text-white font-bold text-sm transition shadow-md flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="ctaCheckin">Check-in sự kiện</span>
+        </button>
+        <a href="#schedule" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-uqCream border border-uqCharcoal/20 text-uqCharcoal font-bold text-sm transition flex items-center justify-center gap-2">
+          <span data-i18n="ctaSchedule">Xem lịch trình</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. CAMPAIGN STORY & 3 SUPPORTING MESSAGES ==================== -->
+  <section id="story" class="py-12 bg-white border-y border-uqBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-uqRed" data-i18n="storyKicker">CÂU CHUYỆN CHIẾN DỊCH • 01/01/2027 – 30/06/2027</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uqCharcoal mt-1.5 mb-3" data-i18n="storyTitle">
+          Kết nối triết lý LifeWear với bản sắc văn hóa Việt
+        </h2>
+        <p class="text-sm text-uqMuted leading-relaxed" data-i18n="storyBody">
+          <strong>LIFEWEAR – MY CULTURE</strong> là chiến dịch truyền thông kéo dài 6 tháng của UNIQLO Việt Nam, kết hợp sự giản đơn, tiện dụng của trang phục LifeWear cùng công nghệ tự thiết kế <strong>UTme!</strong> và bộ sưu tập dân gian <strong>“Dân Gian Ký Sự”</strong>, giúp giới trẻ tự do thể hiện cá tính và lan tỏa niềm tự hào văn hóa Việt trong đời sống hiện đại.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Message 1 -->
+        <div class="rounded-2xl bg-uqCream border border-uqBorder p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-uqRed text-white font-display font-extrabold text-xs mb-3">01</span>
+            <h3 class="font-display font-bold text-base text-uqCharcoal mb-2" data-i18n="msg1Title">
+              “Dấu ấn văn hóa Việt trong từng chi tiết”
+            </h3>
+            <p class="text-xs sm:text-sm text-uqMuted leading-relaxed" data-i18n="msg1Desc">
+              Đưa các họa tiết dân gian quen thuộc như múa rối nước, đôi quang gánh và xe xích lô vào những chiếc áo thun mặc hằng ngày.
+            </p>
+          </div>
+        </div>
+
+        <!-- Message 2 -->
+        <div class="rounded-2xl bg-uqCream border border-uqBorder p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-uqRed text-white font-display font-extrabold text-xs mb-3">02</span>
+            <h3 class="font-display font-bold text-base text-uqCharcoal mb-2" data-i18n="msg2Title">
+              “Tạo dấu ấn riêng – Thể hiện cá tính của bạn”
+            </h3>
+            <p class="text-xs sm:text-sm text-uqMuted leading-relaxed" data-i18n="msg2Desc">
+              Tự do lựa chọn họa tiết, sắp xếp bố cục và in trực tiếp chiếc áo thun độc bản mang phong cách riêng với công nghệ UTme!.
+            </p>
+          </div>
+        </div>
+
+        <!-- Message 3 -->
+        <div class="rounded-2xl bg-uqCream border border-uqBorder p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-uqRed text-white font-display font-extrabold text-xs mb-3">03</span>
+            <h3 class="font-display font-bold text-base text-uqCharcoal mb-2" data-i18n="msg3Title">
+              “Khoác lên bản sắc – Tự hào văn hóa Việt”
+            </h3>
+            <p class="text-xs sm:text-sm text-uqMuted leading-relaxed" data-i18n="msg3Desc">
+              Khuyến khích người trẻ khoác lên niềm tự hào dân tộc, lưu giữ khoảnh khắc và chia sẻ câu chuyện văn hóa Việt cùng cộng đồng.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SPECIAL GUESTS ==================== -->
+  <section id="guests" class="py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-uqRed" data-i18n="guestsKicker">KHÁCH MỜI ĐẶC BIỆT</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uqCharcoal mt-1" data-i18n="guestsTitle">
+            Giao lưu trực tiếp cùng nghệ sĩ
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-uqRed bg-white border border-uqBorder px-3 py-1.5 rounded-full self-start sm:self-auto">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span data-i18n="guestsTime">Meet & Greet: 14:00 – 16:30</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Guest 1: Quỳnh Anh Shyn -->
+        <div class="bg-white rounded-3xl border border-uqBorder p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-uqRed text-white flex flex-col items-center justify-center font-display font-extrabold text-xl tracking-tight shrink-0 shadow-sm">
+                QAS
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-uqRed bg-uqRed/10 px-2.5 py-0.5 rounded-full mb-1" data-i18n="guest1Role">Fashion Icon • Nghệ sĩ khách mời</span>
+                <h3 class="font-display font-extrabold text-xl text-uqCharcoal">Quỳnh Anh Shyn</h3>
+              </div>
+            </div>
+            <p class="text-sm text-uqMuted leading-relaxed mb-4" data-i18n="guest1Bio">
+              Chia sẻ góc nhìn về phong cách cá nhân và bí quyết phối trang phục LifeWear tinh giản cùng các họa tiết văn hóa Việt. Trực tiếp tham gia thiết kế áo UTme!, ký tặng và chụp ảnh lưu niệm cùng khán giả.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-uqBorder/70">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-uqCream text-uqCharcoal" data-i18n="guest1Tag1">Styling Tips</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-uqCream text-uqCharcoal" data-i18n="guest1Tag2">Trải nghiệm UTme!</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-uqCream text-uqCharcoal" data-i18n="guest1Tag3">Ký tặng & Chụp ảnh</span>
+          </div>
+        </div>
+
+        <!-- Guest 2: Chung Phạm -->
+        <div class="bg-white rounded-3xl border border-uqBorder p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-uqCharcoal text-white flex flex-col items-center justify-center font-display font-extrabold text-xl tracking-tight shrink-0 shadow-sm border-b-4 border-uqRed">
+                CP
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-uqRed bg-uqRed/10 px-2.5 py-0.5 rounded-full mb-1" data-i18n="guest2Role">Họa sĩ minh họa • Tác giả “Dân Gian Ký Sự”</span>
+                <h3 class="font-display font-extrabold text-xl text-uqCharcoal">Chung Phạm</h3>
+              </div>
+            </div>
+            <p class="text-sm text-uqMuted leading-relaxed mb-4" data-i18n="guest2Bio">
+              Tác giả bộ sưu tập UTme! “Dân Gian Ký Sự”. Chia sẻ cảm hứng sáng tạo và câu chuyện văn hóa ẩn sau từng họa tiết dân gian Việt Nam, giao lưu Q&A và đồng hành cùng khách hàng tại khu vực thiết kế UTme!.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-uqBorder/70">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-uqCream text-uqCharcoal" data-i18n="guest2Tag1">Artist Talk</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-uqCream text-uqCharcoal" data-i18n="guest2Tag2">Câu chuyện văn hóa</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-uqCream text-uqCharcoal" data-i18n="guest2Tag3">Q&A & UTme!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. EVENT SCHEDULE ==================== -->
+  <section id="schedule" class="py-12 bg-white border-y border-uqBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-uqRed" data-i18n="schedKicker">LỊCH TRÌNH SỰ KIỆN • 13/03/2027</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uqCharcoal mt-1" data-i18n="schedTitle">
+          Các hoạt động tại UNIQLO Đồng Khởi
+        </h2>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-7" id="scheduleFilters">
+        <button onclick="filterSchedule('all')" data-filter="all" class="sched-pill px-4 py-2 rounded-full text-xs font-bold bg-uqRed text-white transition" data-i18n="filterAll">Tất cả</button>
+        <button onclick="filterSchedule('utme')" data-filter="utme" class="sched-pill px-4 py-2 rounded-full text-xs font-bold bg-uqCream text-uqCharcoal border border-uqBorder hover:border-uqRed transition" data-i18n="filterUtme">Trải nghiệm UTme!</button>
+        <button onclick="filterSchedule('meet')" data-filter="meet" class="sched-pill px-4 py-2 rounded-full text-xs font-bold bg-uqCream text-uqCharcoal border border-uqBorder hover:border-uqRed transition" data-i18n="filterMeet">Meet & Greet</button>
+        <button onclick="filterSchedule('minigame')" data-filter="minigame" class="sched-pill px-4 py-2 rounded-full text-xs font-bold bg-uqCream text-uqCharcoal border border-uqBorder hover:border-uqRed transition" data-i18n="filterMinigame">Mini-game</button>
+      </div>
+
+      <!-- Vertical Timeline Container (Rendered by JS for clean i18n + filtering) -->
+      <div id="timelineList" class="relative border-l-2 border-uqBorder ml-3 space-y-5 pl-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. UTme! COLLECTION & INTERACTIVE PREVIEWER ==================== -->
+  <section id="utme" class="py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-uqRed" data-i18n="utmeKicker">BST UTme! “DÂN GIAN KÝ SỰ”</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uqCharcoal mt-1 mb-2" data-i18n="utmeTitle">
+          Xem thử họa tiết trên áo thun UNIQLO
+        </h2>
+        <p class="text-sm text-uqMuted" data-i18n="utmeSub">
+          Chạm chọn một trong 3 họa tiết dân gian bên dưới để khám phá ý nghĩa văn hóa và xem trước bản mô phỏng trên áo thun UTme!.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Interactive Virtual T-Shirt Previewer -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-uqBorder p-6 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-uqMuted" data-i18n="previewLabel">Mô phỏng UTme!</span>
+            <!-- Shirt Color Toggle -->
+            <div class="flex items-center gap-2 bg-uqCream p-1 rounded-full border border-uqBorder">
+              <button onclick="setShirtColor('white')" id="btnShirtWhite" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-uqCharcoal shadow-xs transition" data-i18n="colorWhite">Trắng</button>
+              <button onclick="setShirtColor('cream')" id="btnShirtCream" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-uqMuted transition" data-i18n="colorCream">Kem</button>
+            </div>
+          </div>
+
+          <!-- T-Shirt SVG Canvas -->
+          <div class="relative w-60 h-64 sm:w-64 sm:h-72 flex items-center justify-center my-2">
+            <svg viewBox="0 0 240 260" class="w-full h-full drop-shadow-sm" fill="none">
+              <path id="previewShirtBody" d="M74 24 C90 40, 150 40, 166 24 L198 38 L228 90 L192 112 L176 88 L176 238 C176 243, 172 246, 168 246 L72 246 C68 246, 64 243, 64 238 L64 88 L48 112 L12 90 L42 38 L74 24 Z" fill="#FFFFFF" stroke="#DCD5CB" stroke-width="2.5"/>
+              <path d="M78 26 C94 46, 146 46, 162 26" stroke="#DCD5CB" stroke-width="2"/>
+              <!-- Small Neckline Tag -->
+              <rect x="112" y="42" width="16" height="8" rx="1" fill="#E60012" opacity="0.85"/>
+            </svg>
+
+            <!-- Dynamic Motif Overlay -->
+            <div id="tshirt-motif-container" class="absolute inset-0 flex flex-col items-center justify-center pt-6 pointer-events-none">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="w-full mt-3 pt-3 border-t border-uqBorder text-center">
+            <p id="previewMotifCaption" class="text-xs font-bold text-uqRed uppercase tracking-wide"></p>
+            <p class="text-[11px] text-uqMuted mt-0.5" data-i18n="previewNote">*Hình ảnh mô phỏng trải nghiệm in trực tiếp tại UNIQLO Đồng Khởi</p>
+          </div>
+        </div>
+
+        <!-- Right Column: Motif Selector Cards + 3-Step Guide -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <!-- 3 Clickable Motif Cards -->
+          <div class="grid grid-cols-1 gap-3" id="motifCards">
+            <!-- Motif 1 -->
+            <button onclick="selectMotif('puppet')" id="card-puppet" class="motif-card text-left p-4 rounded-2xl bg-white border-2 border-uqRed shadow-xs transition flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-uqCream text-uqRed flex items-center justify-center shrink-0 p-2">
+                <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 28 L40 12 L68 28 M18 28 L62 28 M24 28 V42 M56 28 V42"/><circle cx="40" cy="37" r="6"/><path d="M33 46 Q40 42 47 46 L49 56 H31 Z"/><path d="M14 62 Q27 57 40 62 T66 62"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm sm:text-base text-uqCharcoal" data-i18n="utmeM1Title">Múa rối nước (Water Puppetry)</h3>
+                <p class="text-xs sm:text-sm text-uqMuted mt-1 leading-relaxed" data-i18n="utmeM1Desc">Di sản nghệ thuật sân khấu dân gian độc đáo gắn liền với văn hóa lúa nước và lễ hội truyền thống Việt Nam.</p>
+              </div>
+            </button>
+
+            <!-- Motif 2 -->
+            <button onclick="selectMotif('pole')" id="card-pole" class="motif-card text-left p-4 rounded-2xl bg-white border border-uqBorder hover:border-uqRed/60 transition flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-uqCream text-uqRed flex items-center justify-center shrink-0 p-2">
+                <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 30 Q40 20 68 30 M18 29 L12 52 M18 29 L26 52 M10 52 H28 L25 63 H13 Z M62 29 L54 52 M62 29 L68 52 M52 52 H70 L67 63 H55 Z M31 24 L40 12 L49 24 Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm sm:text-base text-uqCharcoal" data-i18n="utmeM2Title">Đôi quang gánh (Traditional Shoulder Poles)</h3>
+                <p class="text-xs sm:text-sm text-uqMuted mt-1 leading-relaxed" data-i18n="utmeM2Desc">Hình ảnh thân thuộc của đời sống thường nhật, gợi nhớ nét mộc mạc và sức sống bền bỉ của văn hóa đường phố Việt.</p>
+              </div>
+            </button>
+
+            <!-- Motif 3 -->
+            <button onclick="selectMotif('cyclo')" id="card-cyclo" class="motif-card text-left p-4 rounded-2xl bg-white border border-uqBorder hover:border-uqRed/60 transition flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-uqCream text-uqRed flex items-center justify-center shrink-0 p-2">
+                <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 32 Q24 18 38 22 L38 46 H20 Z M18 46 L14 54 H38 M38 46 L54 40 L60 56"/><circle cx="26" cy="58" r="10"/><circle cx="60" cy="58" r="10"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm sm:text-base text-uqCharcoal" data-i18n="utmeM3Title">Xe xích lô (Cyclo)</h3>
+                <p class="text-xs sm:text-sm text-uqMuted mt-1 leading-relaxed" data-i18n="utmeM3Desc">Biểu tượng gần gũi của nhịp sống phố thị và ký ức văn hóa đô thị Việt Nam qua nhiều thế hệ.</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- 3-Step In-Store Printing Guide -->
+          <div class="bg-white rounded-2xl border border-uqBorder p-5 mt-1">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-uqRed mb-3" data-i18n="stepsTitle">3 bước tự in áo UTme! tại cửa hàng</h4>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-uqCream rounded-xl p-3">
+                <span class="block font-display font-extrabold text-uqRed text-base mb-0.5">1</span>
+                <span class="text-xs font-semibold text-uqCharcoal" data-i18n="step1">Chọn họa tiết</span>
+              </div>
+              <div class="bg-uqCream rounded-xl p-3">
+                <span class="block font-display font-extrabold text-uqRed text-base mb-0.5">2</span>
+                <span class="text-xs font-semibold text-uqCharcoal" data-i18n="step2">Tùy chỉnh thiết kế</span>
+              </div>
+              <div class="bg-uqCream rounded-xl p-3">
+                <span class="block font-display font-extrabold text-uqRed text-base mb-0.5">3</span>
+                <span class="text-xs font-semibold text-uqCharcoal" data-i18n="step3">In trực tiếp lấy ngay</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. MINI-GAME RULES & 15% VOUCHER TERMS ==================== -->
+  <section id="minigame" class="py-12 bg-white border-y border-uqBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl border border-uqBorder overflow-hidden shadow-xs bg-uqCream">
+        <!-- Red Header Highlight -->
+        <div class="bg-uqRed text-white px-6 py-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-white/80" data-i18n="mgKicker">HOẠT ĐỘNG TƯƠNG TÁC TẠI BOOTH</span>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl mt-0.5" data-i18n="mgTitle">
+              Mini-game Kiến Thức Văn Hóa Việt Nam & Voucher 15%
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white text-uqRed font-display font-extrabold text-xs sm:text-sm self-start sm:self-auto">
+            -15% UTme!
+          </span>
+        </div>
+
+        <!-- Structured Rules Body -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-4">
+            <div class="bg-white rounded-2xl p-4 border border-uqBorder">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-uqRed mb-1" data-i18n="mgRule1Title">Hình thức tham gia</h3>
+              <p class="text-sm text-uqCharcoal leading-relaxed" data-i18n="mgRule1Desc">
+                Gồm <strong>03 câu hỏi khác nhau mỗi lượt</strong> xoay quanh ý nghĩa văn hóa của 3 chủ đề: <em>Đôi quang gánh, Xe xích lô và Múa rối nước</em>.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-uqBorder">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-uqRed mb-1" data-i18n="mgRule2Title">Quy định công bằng</h3>
+              <p class="text-sm text-uqCharcoal leading-relaxed" data-i18n="mgRule2Desc">
+                Mỗi khách tham gia <strong>01 lượt</strong> trực tiếp tại booth sự kiện, trả lời tại chỗ và <strong>KHÔNG tra cứu Internet</strong>. Bộ câu hỏi được giữ bí mật đến khi chơi tại quầy.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-white rounded-2xl p-4 border border-uqBorder">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-uqRed mb-1" data-i18n="mgRule3Title">Điều kiện & Phần thưởng</h3>
+              <p class="text-sm text-uqCharcoal leading-relaxed" data-i18n="mgRule3Desc">
+                Trả lời đúng từ <strong>2/3 câu hỏi trở lên</strong> sẽ nhận ngay <strong>01 Voucher giảm 15% chi phí in áo UTme!</strong> (tương đương 60.000đ/voucher).
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-uqBorder">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-uqRed mb-1" data-i18n="mgRule4Title">Giới hạn & Hạn sử dụng</h3>
+              <p class="text-sm text-uqCharcoal leading-relaxed" data-i18n="mgRule4Desc">
+                Giới hạn <strong>200 voucher</strong>. Áp dụng trực tiếp tại quầy thanh toán trong ngày sự kiện <strong>13/03/2027</strong> hoặc sử dụng đến hết ngày <strong>30/06/2027</strong> tại UNIQLO Đồng Khởi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SOCIAL SHARING & HASHTAG CHALLENGE ==================== -->
+  <section id="hashtag" class="py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-3xl border border-uqBorder p-6 sm:p-8 text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-uqRed" data-i18n="hashKicker">CHECK-IN & LAN TỎA</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uqCharcoal mt-1 mb-2" data-i18n="hashTitle">
+          Thử thách Hashtag LIFEWEAR – MY CULTURE
+        </h2>
+        <p class="text-sm text-uqMuted max-w-2xl mx-auto mb-6" data-i18n="hashDesc">
+          Chụp ảnh hoặc quay Reels/TikTok cùng chiếc áo UTme! do chính bạn thiết kế, chia sẻ câu chuyện phía sau họa tiết bạn chọn lên Facebook, Instagram hoặc TikTok kèm bộ hashtag chính thức:
+        </p>
+
+        <!-- Styled Hashtag Box -->
+        <div class="max-w-xl mx-auto bg-uqCream rounded-2xl border border-dashed border-uqRed/50 p-4 mb-5">
+          <p id="hashtagText" class="font-display font-bold text-sm sm:text-base text-uqRed tracking-wide break-words">
+            #LifeWearMyCulture #UTmeDanGianKySu #UNIQLOVietnam
+          </p>
+        </div>
+
+        <button onclick="copyHashtags()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-uqCharcoal hover:bg-uqRed text-white font-bold text-sm transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="btnCopyHash">Sao chép bộ Hashtag</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. INTERACTIVE CHECK-IN & QUICK SURVEY ==================== -->
+  <section id="interact" class="py-10 bg-white border-t border-uqBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card 1: QR Check-in -->
+        <div class="rounded-3xl bg-uqCream border border-uqBorder p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-uqRed text-white text-[10px] font-bold uppercase tracking-wider mb-3">QR CHECK-IN</span>
+            <h3 class="font-display font-extrabold text-xl text-uqCharcoal mb-2" data-i18n="cardCheckinTitle">Check-in điện tử tại sự kiện</h3>
+            <p class="text-sm text-uqMuted mb-5" data-i18n="cardCheckinDesc">
+              Xác nhận tham dự sự kiện tại UNIQLO Đồng Khởi để nhận thẻ điện tử (Event Pass) và tham gia đầy đủ các hoạt động trải nghiệm.
+            </p>
+          </div>
+          <button onclick="openModal('checkinModal')" class="w-full py-3 rounded-full bg-uqRed hover:bg-uqRedDark text-white font-bold text-sm transition" data-i18n="cardCheckinBtn">
+            Mở biểu mẫu Check-in
+          </button>
+        </div>
+
+        <!-- Card 2: Post-Event Survey -->
+        <div class="rounded-3xl bg-uqCream border border-uqBorder p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-uqCharcoal text-white text-[10px] font-bold uppercase tracking-wider mb-3">QR SURVEY</span>
+            <h3 class="font-display font-extrabold text-xl text-uqCharcoal mb-2" data-i18n="cardSurveyTitle">Khảo sát nhanh sau sự kiện</h3>
+            <p class="text-sm text-uqMuted mb-5" data-i18n="cardSurveyDesc">
+              Chia sẻ cảm nhận trong 30 giây về trải nghiệm UTme! và mức độ hứng thú với văn hóa dân gian Việt Nam (3 câu hỏi ngắn).
+            </p>
+          </div>
+          <button onclick="openModal('surveyModal')" class="w-full py-3 rounded-full bg-white hover:bg-uqCharcoal hover:text-white border border-uqCharcoal text-uqCharcoal font-bold text-sm transition" data-i18n="cardSurveyBtn">
+            Tham gia khảo sát nhanh
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. VENUE, LEGAL COMPLIANCE & FOOTER ==================== -->
+  <footer class="bg-uqCharcoal text-white pt-12 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Venue & Channels Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8 border-b border-white/15">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-uqRed" data-i18n="venueKicker">ĐỊA ĐIỂM TỔ CHỨC</span>
+          <h3 class="font-display font-extrabold text-xl mt-1 mb-2">UNIQLO Đồng Khởi</h3>
+          <p class="text-sm text-white/75 leading-relaxed mb-4" data-i18n="venueAddr">
+            Parkson Saigontourist Plaza, 35Bis–45 Lê Thánh Tôn, Quận 1, TP. Hồ Chí Minh
+          </p>
+          <a href="https://maps.google.com/?q=UNIQLO+Dong+Khoi+Ho+Chi+Minh+City" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-uqRed text-white text-xs font-bold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-i18n="btnOpenMap">Mở trên Google Maps</span>
+          </a>
+        </div>
+
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-uqRed" data-i18n="channelsKicker">KÊNH CHÍNH THỨC UNIQLO VIỆT NAM</span>
+          <div class="flex flex-wrap gap-2 mt-3 mb-5">
+            <span class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold">Facebook</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold">Instagram</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold">TikTok</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold">UNIQLO.com / App</span>
+          </div>
+          <button onclick="openQRModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-uqCharcoal hover:bg-uqCream text-xs font-bold transition">
+            <svg class="w-4 h-4 text-uqRed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>
+            <span data-i18n="btnShowQR">Hiển thị mã QR trang này</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Legal & Copyright Compliance Box -->
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 text-xs text-white/75 space-y-2 leading-relaxed">
+        <p class="font-bold text-white uppercase tracking-wider text-[11px]" data-i18n="legalTitle">Thông báo Bản quyền & Bảo vệ Dữ liệu cá nhân</p>
+        <p data-i18n="legalCopy1">
+          • <strong>Bản quyền tác phẩm:</strong> Bản quyền các họa tiết trong BST UTme! “Dân Gian Ký Sự” thuộc về họa sĩ <strong>Chung Phạm</strong> và được sử dụng hợp pháp trong khuôn khổ hợp tác cùng UNIQLO Việt Nam.
+        </p>
+        <p data-i18n="legalCopy2">
+          • <strong>Dữ liệu cá nhân & Hình ảnh:</strong> Sự kiện có hoạt động chụp ảnh, ghi hình phục vụ truyền thông và thu thập thông tin check-in/khảo sát tuân thủ nghiêm ngặt <strong>Luật Bảo vệ dữ liệu cá nhân (hiệu lực 01/01/2026)</strong> và <strong>Nghị định 356/2025/NĐ-CP</strong>.
+        </p>
+      </div>
+
+      <!-- Academic Credit -->
+      <div class="text-center pt-2 text-[11px] text-white/50">
+        Landing Page Demo • Chiến dịch LIFEWEAR – MY CULTURE • Nhóm NO LIMIT – Corporate Communication (HUFLIT)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY MOBILE BOTTOM BAR ==================== -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-uqBorder px-2 py-2 grid grid-cols-4 gap-1 shadow-lg">
+    <a href="#schedule" class="flex flex-col items-center justify-center py-1 text-uqMuted hover:text-uqRed">
+      <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span class="text-[10px] font-bold" data-i18n="mobSched">Lịch trình</span>
+    </a>
+    <a href="#minigame" class="flex flex-col items-center justify-center py-1 text-uqMuted hover:text-uqRed">
+      <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6"/><path d="M4 12V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"/></svg>
+      <span class="text-[10px] font-bold" data-i18n="mobMg">Mini-game</span>
+    </a>
+    <button onclick="openModal('checkinModal')" class="flex flex-col items-center justify-center py-1 text-uqRed">
+      <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="text-[10px] font-bold" data-i18n="mobCheckin">Check-in</span>
+    </button>
+    <a href="#hashtag" class="flex flex-col items-center justify-center py-1 text-uqMuted hover:text-uqRed">
+      <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+      <span class="text-[10px] font-bold">Hashtag</span>
+    </a>
+  </div>
+
+  <!-- ==================== MODAL 1: CHECK-IN & DIGITAL PASS ==================== -->
+  <div id="checkinModal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('checkinModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-uqCream flex items-center justify-center text-uqMuted hover:text-uqRed font-bold" aria-label="Close">✕</button>
+
+      <!-- Check-in Form View -->
+      <div id="checkinFormView">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-uqRed">QR CHECK-IN • 13/03/2027</span>
+        <h3 class="font-display font-extrabold text-xl text-uqCharcoal mt-1 mb-4" data-i18n="modalCheckinTitle">Check-in sự kiện UNIQLO</h3>
+
+        <form onsubmit="handleCheckinSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-uqCharcoal mb-1" data-i18n="labelName">Họ và tên *</label>
+            <input id="ciName" type="text" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl border border-uqBorder bg-uqCream/50 text-sm focus:outline-none focus:border-uqRed"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-uqCharcoal mb-1" data-i18n="labelContact">Email hoặc Số điện thoại *</label>
+            <input id="ciContact" type="text" required placeholder="email@example.com / 090..." class="w-full px-3.5 py-2.5 rounded-xl border border-uqBorder bg-uqCream/50 text-sm focus:outline-none focus:border-uqRed"/>
+          </div>
+          <label class="flex items-start gap-2.5 text-xs text-uqMuted bg-uqCream p-3 rounded-xl border border-uqBorder cursor-pointer">
+            <input id="ciConsent" type="checkbox" required class="mt-0.5 accent-uqRed w-4 h-4 shrink-0"/>
+            <span data-i18n="consentText">
+              Tôi đồng ý cung cấp thông tin check-in và cho phép ghi hình/chụp ảnh tại sự kiện theo quy định của <strong>Luật Bảo vệ dữ liệu cá nhân (01/01/2026)</strong> & <strong>Nghị định 356/2025/NĐ-CP</strong>.
+            </span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-full bg-uqRed hover:bg-uqRedDark text-white font-bold text-sm transition" data-i18n="btnSubmitCheckin">
+            Xác nhận Check-in & Nhận thẻ
+          </button>
+        </form>
+      </div>
+
+      <!-- Digital Event Pass View -->
+      <div id="checkinPassView" class="hidden text-center">
+        <div class="w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 class="font-display font-extrabold text-lg text-uqCharcoal mb-1" data-i18n="passSuccess">Check-in thành công!</h3>
+        <p class="text-xs text-uqMuted mb-4" data-i18n="passSub">Xuất trình thẻ điện tử này tại quầy đón tiếp UNIQLO Đồng Khởi.</p>
+
+        <div class="bg-uqCream border-2 border-uqRed rounded-2xl p-5 text-left relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-uqBorder pb-3 mb-3">
+            <span class="font-display font-extrabold italic text-sm text-uqRed">LIFEWEAR – MY CULTURE</span>
+            <span class="text-[10px] font-bold bg-uqRed text-white px-2 py-0.5 rounded">EVENT PASS</span>
+          </div>
+          <p class="text-xs text-uqMuted" data-i18n="passGuestLabel">Khách tham dự</p>
+          <p id="passGuestName" class="font-display font-bold text-base text-uqCharcoal mb-2"></p>
+          <div class="flex items-center justify-between pt-2 border-t border-uqBorder/70">
+            <div>
+              <p class="text-[10px] text-uqMuted uppercase">Mã Check-in</p>
+              <p id="passCode" class="font-mono font-bold text-sm text-uqRed"></p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] text-uqMuted uppercase">13/03/2027</p>
+              <p class="text-xs font-bold text-uqCharcoal">UNIQLO Đồng Khởi</p>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="resetCheckin()" class="mt-4 text-xs font-semibold text-uqMuted hover:text-uqRed underline" data-i18n="btnClosePass">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: QUICK POST-EVENT SURVEY ==================== -->
+  <div id="surveyModal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('surveyModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-uqCream flex items-center justify-center text-uqMuted hover:text-uqRed font-bold" aria-label="Close">✕</button>
+
+      <div id="surveyFormView">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-uqRed">QR SURVEY • DEMO</span>
+        <h3 class="font-display font-extrabold text-xl text-uqCharcoal mt-1 mb-4" data-i18n="modalSurveyTitle">Khảo sát nhanh sau sự kiện</h3>
+
+        <form onsubmit="handleSurveySubmit(event)" class="space-y-4 text-sm">
+          <div>
+            <p class="font-bold text-xs text-uqCharcoal mb-2" data-i18n="sq1">1. Bạn đã nhận biết rõ về dịch vụ tự thiết kế áo thun UTme! của UNIQLO chưa?</p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-uqCream cursor-pointer"><input type="radio" name="q1" required class="accent-uqRed"/> <span data-i18n="sq1a">Rất rõ và muốn tự thiết kế</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-uqCream cursor-pointer"><input type="radio" name="q1" class="accent-uqRed"/> <span data-i18n="sq1b">Đã biết sơ qua</span></label>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-bold text-xs text-uqCharcoal mb-2" data-i18n="sq2">2. Sau sự kiện, bạn có cảm thấy hứng thú hơn với văn hóa dân gian Việt Nam không?</p>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-uqCream cursor-pointer"><input type="radio" name="q2" required class="accent-uqRed"/> <span data-i18n="sq2a">Có, rất hứng thú và tự hào</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-uqCream cursor-pointer"><input type="radio" name="q2" class="accent-uqRed"/> <span data-i18n="sq2b">Bình thường</span></label>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-bold text-xs text-uqCharcoal mb-2" data-i18n="sq3">3. Đánh giá chung của bạn về sự kiện LIFEWEAR – MY CULTURE:</p>
+            <select required class="w-full px-3 py-2 rounded-xl border border-uqBorder bg-uqCream text-xs font-semibold focus:outline-none focus:border-uqRed">
+              <option value="5">★★★★★ – Tuyệt vời / Excellent</option>
+              <option value="4">★★★★☆ – Rất tốt / Very Good</option>
+              <option value="3">★★★☆☆ – Tốt / Good</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-full bg-uqRed hover:bg-uqRedDark text-white font-bold text-sm transition" data-i18n="btnSubmitSurvey">
+            Gửi khảo sát
+          </button>
+        </form>
+      </div>
+
+      <div id="surveyDoneView" class="hidden text-center py-4">
+        <div class="w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 class="font-display font-extrabold text-lg text-uqCharcoal mb-1" data-i18n="surveyThanks">Cảm ơn bạn đã chia sẻ!</h3>
+        <p class="text-xs text-uqMuted mb-4" data-i18n="surveyThanksSub">Phản hồi của bạn đã được ghi nhận để hoàn thiện trải nghiệm UNIQLO LifeWear.</p>
+        <button onclick="resetSurvey()" class="px-6 py-2 rounded-full bg-uqCharcoal text-white text-xs font-bold" data-i18n="btnClosePass">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: LIVE QR CODE ==================== -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl relative text-center">
+      <button onclick="closeModal('qrModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-uqCream flex items-center justify-center text-uqMuted hover:text-uqRed font-bold" aria-label="Close">✕</button>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-uqRed">SCAN TO EXPLORE</span>
+      <h3 class="font-display font-extrabold text-lg text-uqCharcoal mt-1 mb-4">LIFEWEAR – MY CULTURE</h3>
+      <div id="qrcodeContainer" class="flex items-center justify-center p-4 bg-uqCream rounded-2xl border border-uqBorder mx-auto w-fit mb-4"></div>
+      <p class="text-xs text-uqMuted leading-relaxed" data-i18n="qrHint">
+        Quét mã QR để mở trực tiếp trang thông tin sự kiện trên điện thoại. Khi xuất bản lên link web (GitHub Pages / Netlify / Vercel), mã này sẽ tự động cập nhật theo đường dẫn thật.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-uqCharcoal text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Đã sao chép!
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    let currentLang = 'vi';
+    let currentFilter = 'all';
+    let currentMotif = 'puppet';
+    let currentShirtColor = 'white';
+
+    // Bilingual Dictionary
+    const i18n = {
+      vi: {
+        headerSub: '13/03/2027 • UNIQLO Đồng Khởi',
+        navStory: 'Chiến dịch',
+        navGuests: 'Khách mời',
+        navSchedule: 'Lịch trình',
+        navUtme: 'UTme!',
+        navMinigame: 'Mini-game',
+        btnCheckinShort: 'Check-in',
+        heroBadge: 'SỰ KIỆN TRẢI NGHIỆM ĐẶC BIỆT • 13/03/2027',
+        heroSlogan: '“Từ trang phục đơn giản đến dấu ấn văn hóa Việt”',
+        heroDesc: 'Khám phá BST UTme! “Dân Gian Ký Sự”, tự tay thiết kế áo thun mang bản sắc cá nhân và giao lưu trực tiếp cùng Quỳnh Anh Shyn & Họa sĩ Chung Phạm.',
+        motif1Title: 'Múa rối nước',
+        motif1Sub: 'Nghệ thuật dân gian',
+        motif2Title: 'Đôi quang gánh',
+        motif2Sub: 'Đời sống đường phố',
+        motif3Title: 'Xe xích lô',
+        motif3Sub: 'Văn hóa đô thị Việt',
+        infoTimeLabel: 'Thời gian',
+        infoTimeVal: 'Thứ Bảy, 13/03/2027',
+        infoLocLabel: 'Địa điểm',
+        infoLocVal: 'Parkson Saigontourist Plaza, Q.1, TP.HCM',
+        infoEntryLabel: 'Vé vào cửa',
+        infoEntryVal: 'Miễn phí tham gia',
+        infoEntrySub: 'Mở cửa tự do cho tất cả khách hàng',
+        ctaCheckin: 'Check-in sự kiện',
+        ctaSchedule: 'Xem lịch trình',
+        storyKicker: 'CÂU CHUYỆN CHIẾN DỊCH • 01/01/2027 – 30/06/2027',
+        storyTitle: 'Kết nối triết lý LifeWear với bản sắc văn hóa Việt',
+        storyBody: '<strong>LIFEWEAR – MY CULTURE</strong> là chiến dịch truyền thông kéo dài 6 tháng của UNIQLO Việt Nam, kết hợp sự giản đơn, tiện dụng của trang phục LifeWear cùng công nghệ tự thiết kế <strong>UTme!</strong> và bộ sưu tập dân gian <strong>“Dân Gian Ký Sự”</strong>, giúp giới trẻ tự do thể hiện cá tính và lan tỏa niềm tự hào văn hóa Việt trong đời sống hiện đại.',
+        msg1Title: '“Dấu ấn văn hóa Việt trong từng chi tiết”',
+        msg1Desc: 'Đưa các họa tiết dân gian quen thuộc như múa rối nước, đôi quang gánh và xe xích lô vào những chiếc áo thun mặc hằng ngày.',
+        msg2Title: '“Tạo dấu ấn riêng – Thể hiện cá tính của bạn”',
+        msg2Desc: 'Tự do lựa chọn họa tiết, sắp xếp bố cục và in trực tiếp chiếc áo thun độc bản mang phong cách riêng với công nghệ UTme!.',
+        msg3Title: '“Khoác lên bản sắc – Tự hào văn hóa Việt”',
+        msg3Desc: 'Khuyến khích người trẻ khoác lên niềm tự hào dân tộc, lưu giữ khoảnh khắc và chia sẻ câu chuyện văn hóa Việt cùng cộng đồng.',
+        guestsKicker: 'KHÁCH MỜI ĐẶC BIỆT',
+        guestsTitle: 'Giao lưu trực tiếp cùng nghệ sĩ',
+        guestsTime: 'Meet & Greet: 14:00 – 16:30',
+        guest1Role: 'Fashion Icon • Nghệ sĩ khách mời',
+        guest1Bio: 'Chia sẻ góc nhìn về phong cách cá nhân và bí quyết phối trang phục LifeWear tinh giản cùng các họa tiết văn hóa Việt. Trực tiếp tham gia thiết kế áo UTme!, ký tặng và chụp ảnh lưu niệm cùng khán giả.',
+        guest1Tag1: 'Styling Tips',
+        guest1Tag2: 'Trải nghiệm UTme!',
+        guest1Tag3: 'Ký tặng & Chụp ảnh',
+        guest2Role: 'Họa sĩ minh họa • Tác giả “Dân Gian Ký Sự”',
+        guest2Bio: 'Tác giả bộ sưu tập UTme! “Dân Gian Ký Sự”. Chia sẻ cảm hứng sáng tạo và câu chuyện văn hóa ẩn sau từng họa tiết dân gian Việt Nam, giao lưu Q&A và đồng hành cùng khách hàng tại khu vực thiết kế UTme!.',
+        guest2Tag1: 'Artist Talk',
+        guest2Tag2: 'Câu chuyện văn hóa',
+        guest2Tag3: 'Q&A & UTme!',
+        schedKicker: 'LỊCH TRÌNH SỰ KIỆN • 13/03/2027',
+        schedTitle: 'Các hoạt động tại UNIQLO Đồng Khởi',
+        filterAll: 'Tất cả',
+        filterUtme: 'Trải nghiệm UTme!',
+        filterMeet: 'Meet & Greet',
+        filterMinigame: 'Mini-game',
+        utmeKicker: 'BST UTme! “DÂN GIAN KÝ SỰ”',
+        utmeTitle: 'Xem thử họa tiết trên áo thun UNIQLO',
+        utmeSub: 'Chạm chọn một trong 3 họa tiết dân gian bên dưới để khám phá ý nghĩa văn hóa và xem trước bản mô phỏng trên áo thun UTme!.',
+        previewLabel: 'Mô phỏng UTme!',
+        colorWhite: 'Trắng',
+        colorCream: 'Kem',
+        previewNote: '*Hình ảnh mô phỏng trải nghiệm in trực tiếp tại UNIQLO Đồng Khởi',
+        utmeM1Title: 'Múa rối nước (Water Puppetry)',
+        utmeM1Desc: 'Di sản nghệ thuật sân khấu dân gian độc đáo gắn liền với văn hóa lúa nước và lễ hội truyền thống Việt Nam.',
+        utmeM2Title: 'Đôi quang gánh (Traditional Shoulder Poles)',
+        utmeM2Desc: 'Hình ảnh thân thuộc của đời sống thường nhật, gợi nhớ nét mộc mạc và sức sống bền bỉ của văn hóa đường phố Việt.',
+        utmeM3Title: 'Xe xích lô (Cyclo)',
+        utmeM3Desc: 'Biểu tượng gần gũi của nhịp sống phố thị và ký ức văn hóa đô thị Việt Nam qua nhiều thế hệ.',
+        stepsTitle: '3 bước tự in áo UTme! tại cửa hàng',
+        step1: 'Chọn họa tiết',
+        step2: 'Tùy chỉnh thiết kế',
+        step3: 'In trực tiếp lấy ngay',
+        mgKicker: 'HOẠT ĐỘNG TƯƠNG TÁC TẠI BOOTH',
+        mgTitle: 'Mini-game Kiến Thức Văn Hóa Việt Nam & Voucher 15%',
+        mgRule1Title: 'Hình thức tham gia',
+        mgRule1Desc: 'Gồm <strong>03 câu hỏi khác nhau mỗi lượt</strong> xoay quanh ý nghĩa văn hóa của 3 chủ đề: <em>Đôi quang gánh, Xe xích lô và Múa rối nước</em>.',
+        mgRule2Title: 'Quy định công bằng',
+        mgRule2Desc: 'Mỗi khách tham gia <strong>01 lượt</strong> trực tiếp tại booth sự kiện, trả lời tại chỗ và <strong>KHÔNG tra cứu Internet</strong>. Bộ câu hỏi được giữ bí mật đến khi chơi tại quầy.',
+        mgRule3Title: 'Điều kiện & Phần thưởng',
+        mgRule3Desc: 'Trả lời đúng từ <strong>2/3 câu hỏi trở lên</strong> sẽ nhận ngay <strong>01 Voucher giảm 15% chi phí in áo UTme!</strong> (tương đương 60.000đ/voucher).',
+        mgRule4Title: 'Giới hạn & Hạn sử dụng',
+        mgRule4Desc: 'Giới hạn <strong>200 voucher</strong>. Áp dụng trực tiếp tại quầy thanh toán trong ngày sự kiện <strong>13/03/2027</strong> hoặc sử dụng đến hết ngày <strong>30/06/2027</strong> tại UNIQLO Đồng Khởi.',
+        hashKicker: 'CHECK-IN & LAN TỎA',
+        hashTitle: 'Thử thách Hashtag LIFEWEAR – MY CULTURE',
+        hashDesc: 'Chụp ảnh hoặc quay Reels/TikTok cùng chiếc áo UTme! do chính bạn thiết kế, chia sẻ câu chuyện phía sau họa tiết bạn chọn lên Facebook, Instagram hoặc TikTok kèm bộ hashtag chính thức:',
+        btnCopyHash: 'Sao chép bộ Hashtag',
+        cardCheckinTitle: 'Check-in điện tử tại sự kiện',
+        cardCheckinDesc: 'Xác nhận tham dự sự kiện tại UNIQLO Đồng Khởi để nhận thẻ điện tử (Event Pass) và tham gia đầy đủ các hoạt động trải nghiệm.',
+        cardCheckinBtn: 'Mở biểu mẫu Check-in',
+        cardSurveyTitle: 'Khảo sát nhanh sau sự kiện',
+        cardSurveyDesc: 'Chia sẻ cảm nhận trong 30 giây về trải nghiệm UTme! và mức độ hứng thú với văn hóa dân gian Việt Nam (3 câu hỏi ngắn).',
+        cardSurveyBtn: 'Tham gia khảo sát nhanh',
+        venueKicker: 'ĐỊA ĐIỂM TỔ CHỨC',
+        venueAddr: 'Parkson Saigontourist Plaza, 35Bis–45 Lê Thánh Tôn, Quận 1, TP. Hồ Chí Minh',
+        btnOpenMap: 'Mở trên Google Maps',
+        channelsKicker: 'KÊNH CHÍNH THỨC UNIQLO VIỆT NAM',
+        btnShowQR: 'Hiển thị mã QR trang này',
+        legalTitle: 'Thông báo Bản quyền & Bảo vệ Dữ liệu cá nhân',
+        legalCopy1: '• <strong>Bản quyền tác phẩm:</strong> Bản quyền các họa tiết trong BST UTme! “Dân Gian Ký Sự” thuộc về họa sĩ <strong>Chung Phạm</strong> và được sử dụng hợp pháp trong khuôn khổ hợp tác cùng UNIQLO Việt Nam.',
+        legalCopy2: '• <strong>Dữ liệu cá nhân & Hình ảnh:</strong> Sự kiện có hoạt động chụp ảnh, ghi hình phục vụ truyền thông và thu thập thông tin check-in/khảo sát tuân thủ nghiêm ngặt <strong>Luật Bảo vệ dữ liệu cá nhân (hiệu lực 01/01/2026)</strong> và <strong>Nghị định 356/2025/NĐ-CP</strong>.',
+        mobSched: 'Lịch trình',
+        mobMg: 'Mini-game',
+        mobCheckin: 'Check-in',
+        modalCheckinTitle: 'Check-in sự kiện UNIQLO',
+        labelName: 'Họ và tên *',
+        labelContact: 'Email hoặc Số điện thoại *',
+        consentText: 'Tôi đồng ý cung cấp thông tin check-in và cho phép ghi hình/chụp ảnh tại sự kiện theo quy định của <strong>Luật Bảo vệ dữ liệu cá nhân (01/01/2026)</strong> & <strong>Nghị định 356/2025/NĐ-CP</strong>.',
+        btnSubmitCheckin: 'Xác nhận Check-in & Nhận thẻ',
+        passSuccess: 'Check-in thành công!',
+        passSub: 'Xuất trình thẻ điện tử này tại quầy đón tiếp UNIQLO Đồng Khởi.',
+        passGuestLabel: 'Khách tham dự',
+        btnClosePass: 'Đóng',
+        modalSurveyTitle: 'Khảo sát nhanh sau sự kiện',
+        sq1: '1. Bạn đã nhận biết rõ về dịch vụ tự thiết kế áo thun UTme! của UNIQLO chưa?',
+        sq1a: 'Rất rõ và muốn tự thiết kế',
+        sq1b: 'Đã biết sơ qua',
+        sq2: '2. Sau sự kiện, bạn có cảm thấy hứng thú hơn với văn hóa dân gian Việt Nam không?',
+        sq2a: 'Có, rất hứng thú và tự hào',
+        sq2b: 'Bình thường',
+        sq3: '3. Đánh giá chung của bạn về sự kiện LIFEWEAR – MY CULTURE:',
+        btnSubmitSurvey: 'Gửi khảo sát',
+        surveyThanks: 'Cảm ơn bạn đã chia sẻ!',
+        surveyThanksSub: 'Phản hồi của bạn đã được ghi nhận để hoàn thiện trải nghiệm UNIQLO LifeWear.',
+        qrHint: 'Quét mã QR để mở trực tiếp trang thông tin sự kiện trên điện thoại. Khi xuất bản lên link web (GitHub Pages / Netlify / Vercel), mã này sẽ tự động cập nhật theo đường dẫn thật.',
+        toastCopied: 'Đã sao chép bộ Hashtag!'
+      },
+      en: {
+        headerSub: 'Mar 13, 2027 • UNIQLO Dong Khoi',
+        navStory: 'Campaign',
+        navGuests: 'Guests',
+        navSchedule: 'Schedule',
+        navUtme: 'UTme!',
+        navMinigame: 'Mini-game',
+        btnCheckinShort: 'Check-in',
+        heroBadge: 'SPECIAL EXPERIENTIAL EVENT • MAR 13, 2027',
+        heroSlogan: '“From Everyday Essentials to Vietnamese Cultural Identity”',
+        heroDesc: 'Explore the UTme! “Dan Gian Ky Su” collection, customize your own T-shirt, and meet Quynh Anh Shyn & Illustrator Chung Pham live in-store.',
+        motif1Title: 'Water Puppetry',
+        motif1Sub: 'Traditional Folk Art',
+        motif2Title: 'Shoulder Poles',
+        motif2Sub: 'Everyday Street Life',
+        motif3Title: 'Cyclo',
+        motif3Sub: 'Vietnamese Urban Culture',
+        infoTimeLabel: 'Date & Time',
+        infoTimeVal: 'Saturday, Mar 13, 2027',
+        infoLocLabel: 'Venue',
+        infoLocVal: 'Parkson Saigontourist Plaza, Dist. 1, HCMC',
+        infoEntryLabel: 'Admission',
+        infoEntryVal: 'Free Entry',
+        infoEntrySub: 'Open to all visitors & UNIQLO fans',
+        ctaCheckin: 'Event Check-in',
+        ctaSchedule: 'View Schedule',
+        storyKicker: 'CAMPAIGN STORY • JAN 01 – JUN 30, 2027',
+        storyTitle: 'Connecting LifeWear with Vietnamese Cultural Identity',
+        storyBody: '<strong>LIFEWEAR – MY CULTURE</strong> is UNIQLO Vietnam’s 6-month communication campaign blending everyday LifeWear simplicity, <strong>UTme!</strong> customization, and the <strong>“Dan Gian Ky Su”</strong> folk collection—empowering youth to express personal style and cultural pride.',
+        msg1Title: '“Dấu ấn văn hóa Việt trong từng chi tiết”',
+        msg1Desc: 'Bringing iconic Vietnamese folk motifs—water puppetry, shoulder poles, and cyclos—onto everyday T-shirts.',
+        msg2Title: '“Tạo dấu ấn riêng – Thể hiện cá tính của bạn”',
+        msg2Desc: 'Freely select motifs, arrange layouts, and print your one-of-a-kind T-shirt in-store with UTme! technology.',
+        msg3Title: '“Khoác lên bản sắc – Tự hào văn hóa Việt”',
+        msg3Desc: 'Encouraging young people to wear their cultural pride and share their personal stories with the community.',
+        guestsKicker: 'SPECIAL GUESTS',
+        guestsTitle: 'Meet & Greet with Collaborating Artists',
+        guestsTime: 'Meet & Greet: 14:00 – 16:30',
+        guest1Role: 'Fashion Icon • Participating Artist',
+        guest1Bio: 'Sharing personal styling tips on pairing minimalist LifeWear with Vietnamese folk motifs. Joining live UTme! T-shirt printing, autograph signing, and photo ops.',
+        guest1Tag1: 'Styling Tips',
+        guest1Tag2: 'UTme! Experience',
+        guest1Tag3: 'Autograph & Photo',
+        guest2Role: 'Illustrator • Creator of “Dan Gian Ky Su”',
+        guest2Bio: 'Creator of the UTme! “Dan Gian Ky Su” collection. Sharing creative inspiration and cultural stories behind each folk motif, hosting Q&A, and guiding UTme! customization.',
+        guest2Tag1: 'Artist Talk',
+        guest2Tag2: 'Cultural Stories',
+        guest2Tag3: 'Q&A & UTme!',
+        schedKicker: 'EVENT SCHEDULE • MAR 13, 2027',
+        schedTitle: 'In-Store Activities at UNIQLO Dong Khoi',
+        filterAll: 'All',
+        filterUtme: 'UTme! Experience',
+        filterMeet: 'Meet & Greet',
+        filterMinigame: 'Mini-game',
+        utmeKicker: 'UTme! “DAN GIAN KY SU” COLLECTION',
+        utmeTitle: 'Interactive UNIQLO T-Shirt Motif Preview',
+        utmeSub: 'Tap any of the 3 Vietnamese folk motifs below to discover its cultural story and preview how it looks on a UNIQLO T-shirt.',
+        previewLabel: 'UTme! Virtual Preview',
+        colorWhite: 'White',
+        colorCream: 'Cream',
+        previewNote: '*Virtual preview of in-store UTme! printing at UNIQLO Dong Khoi',
+        utmeM1Title: 'Water Puppetry (Múa rối nước)',
+        utmeM1Desc: 'A unique Vietnamese folk performing art heritage rooted in wet-rice civilization and traditional festivals.',
+        utmeM2Title: 'Traditional Shoulder Poles (Đôi quang gánh)',
+        utmeM2Desc: 'A familiar symbol of everyday Vietnamese street life, reflecting resilience and authentic local charm.',
+        utmeM3Title: 'Cyclo (Xe xích lô)',
+        utmeM3Desc: 'An iconic emblem of Vietnamese streets and urban cultural memory across generations.',
+        stepsTitle: '3 Steps to Print Your UTme! Tee In-Store',
+        step1: 'Pick Motifs',
+        step2: 'Customize Layout',
+        step3: 'Print In-Store',
+        mgKicker: 'IN-STORE BOOTH ACTIVITY',
+        mgTitle: 'Vietnamese Cultural Mini-game & 15% Voucher',
+        mgRule1Title: 'Game Format',
+        mgRule1Desc: '<strong>3 topic-based questions per turn</strong> covering the cultural stories of <em>Shoulder Poles, Cyclos, and Water Puppetry</em>.',
+        mgRule2Title: 'Fair Play Rules',
+        mgRule2Desc: '<strong>1 turn per visitor</strong> directly at the event booth with <strong>NO internet lookup</strong>. Questions are kept confidential until played on-site.',
+        mgRule3Title: 'Winning Criteria & Prize',
+        mgRule3Desc: 'Answer at least <strong>2 out of 3 questions correctly</strong> to win <strong>1 Voucher for 15% off UTme! printing</strong> (equivalent to VND 60,000/voucher).',
+        mgRule4Title: 'Limit & Validity',
+        mgRule4Desc: 'Limited to <strong>200 vouchers</strong>. Redeemable immediately on <strong>Mar 13, 2027</strong> or valid through <strong>Jun 30, 2027</strong> at UNIQLO Dong Khoi.',
+        hashKicker: 'CHECK-IN & SHARE',
+        hashTitle: 'LIFEWEAR – MY CULTURE Hashtag Challenge',
+        hashDesc: 'Snap a photo or film a Reel/TikTok with your custom UTme! T-shirt and share the story behind your chosen motif on Facebook, Instagram, or TikTok with our official hashtags:',
+        btnCopyHash: 'Copy All Hashtags',
+        cardCheckinTitle: 'Digital Event Check-in',
+        cardCheckinDesc: 'Confirm your attendance at UNIQLO Dong Khoi to receive your digital Event Pass and join all interactive zones.',
+        cardCheckinBtn: 'Open Check-in Form',
+        cardSurveyTitle: 'Quick Post-Event Survey',
+        cardSurveyDesc: 'Share your 30-second feedback on UTme! customization and Vietnamese folk culture engagement (3 short questions).',
+        cardSurveyBtn: 'Take Quick Survey',
+        venueKicker: 'EVENT VENUE',
+        venueAddr: 'Parkson Saigontourist Plaza, 35Bis–45 Le Thanh Ton, District 1, Ho Chi Minh City',
+        btnOpenMap: 'Open in Google Maps',
+        channelsKicker: 'OFFICIAL UNIQLO VIETNAM CHANNELS',
+        btnShowQR: 'Show QR Code for This Page',
+        legalTitle: 'Copyright & Personal Data Protection Notice',
+        legalCopy1: '• <strong>Artwork Copyright:</strong> All motifs in the UTme! “Dan Gian Ky Su” collection are copyrighted by artist <strong>Chung Pham</strong> and licensed for use in collaboration with UNIQLO Vietnam.',
+        legalCopy2: '• <strong>Data & Image Consent:</strong> Event photography, filming, and check-in/survey data collection strictly comply with Vietnam’s <strong>Law on Personal Data Protection (effective Jan 1, 2026)</strong> and <strong>Decree No. 356/2025/ND-CP</strong>.',
+        mobSched: 'Schedule',
+        mobMg: 'Mini-game',
+        mobCheckin: 'Check-in',
+        modalCheckinTitle: 'UNIQLO Event Check-in',
+        labelName: 'Full Name *',
+        labelContact: 'Email or Phone Number *',
+        consentText: 'I consent to providing my check-in details and event photography/filming in compliance with the <strong>Law on Personal Data Protection (Jan 1, 2026)</strong> & <strong>Decree 356/2025/ND-CP</strong>.',
+        btnSubmitCheckin: 'Confirm Check-in & Get Pass',
+        passSuccess: 'Check-in Confirmed!',
+        passSub: 'Show this digital pass at the UNIQLO Dong Khoi welcome desk.',
+        passGuestLabel: 'Attendee',
+        btnClosePass: 'Close',
+        modalSurveyTitle: 'Quick Post-Event Survey',
+        sq1: '1. Are you now clearly aware of UNIQLO’s UTme! T-shirt customization service?',
+        sq1a: 'Yes, very clear & excited to try',
+        sq1b: 'Somewhat aware',
+        sq2: '2. After this event, are you more interested in Vietnamese folk culture?',
+        sq2a: 'Yes, more interested & proud',
+        sq2b: 'Neutral',
+        sq3: '3. Your overall rating of LIFEWEAR – MY CULTURE:',
+        btnSubmitSurvey: 'Submit Survey',
+        surveyThanks: 'Thank you for your feedback!',
+        surveyThanksSub: 'Your response has been recorded to improve UNIQLO LifeWear experiences.',
+        qrHint: 'Scan this QR code to open the event page on mobile. Once hosted online (GitHub Pages / Netlify / Vercel), it automatically encodes your live URL.',
+        toastCopied: 'Hashtags copied to clipboard!'
+      }
+    };
+
+    // Schedule Data
+    const scheduleData = [
+      {
+        time: '08:00 – 12:00',
+        cat: 'all',
+        vi: {
+          title: 'Trưng bày BST UTme! “Dân Gian Ký Sự” & Đón khách',
+          desc: 'Tham quan không gian trưng bày bộ sưu tập, khu vực check-in và bảng thông tin kể chuyện văn hóa của từng họa tiết dân gian.'
+        },
+        en: {
+          title: 'UTme! “Dan Gian Ky Su” Display & Guest Reception',
+          desc: 'Explore the collection showcase, check-in zone, and cultural storytelling display boards explaining each folk motif.'
+        }
+      },
+      {
+        time: '10:00 – 20:00',
+        cat: 'utme',
+        vi: {
+          title: 'Trải nghiệm tự thiết kế & in áo UTme!',
+          desc: 'Tự do lựa chọn họa tiết trong BST “Dân Gian Ký Sự”, phối bố cục theo cá tính riêng và in trực tiếp lấy ngay cùng đội ngũ UTme!.'
+        },
+        en: {
+          title: 'UTme! T-Shirt Design & Printing Experience',
+          desc: 'Select folk motifs from “Dan Gian Ky Su”, customize your layout, and print your personalized UNIQLO T-shirt on-site with staff assistance.'
+        }
+      },
+      {
+        time: '12:00 – 14:00 (và xuyên suốt ngày)',
+        timeEn: '12:00 – 14:00 (and all day)',
+        cat: 'minigame',
+        vi: {
+          title: 'Mini-game Kiến thức Văn hóa Dân gian Việt Nam',
+          desc: 'Trả lời 3 câu hỏi trực tiếp tại booth (không tra cứu mạng) – đúng từ 2/3 câu nhận ngay Voucher giảm 15% phí in áo UTme!.'
+        },
+        en: {
+          title: 'Vietnamese Cultural Knowledge Mini-game',
+          desc: 'Answer 3 cultural questions directly at the booth (no internet lookup) – score 2/3 or higher to win a 15% UTme! printing discount voucher.'
+        }
+      },
+      {
+        time: '14:00 – 16:30',
+        cat: 'meet',
+        highlight: true,
+        vi: {
+          title: 'Meet & Greet cùng Quỳnh Anh Shyn & Họa sĩ Chung Phạm',
+          desc: 'Chia sẻ bí quyết phối đồ LifeWear, câu chuyện sáng tạo BST “Dân Gian Ký Sự”, giao lưu Q&A, cùng trải nghiệm in áo UTme!, ký tặng & chụp ảnh lưu niệm.'
+        },
+        en: {
+          title: 'Meet & Greet with Quynh Anh Shyn & Chung Pham',
+          desc: 'LifeWear styling tips, creative stories behind “Dan Gian Ky Su”, live Q&A, UTme! printing session, autograph signing & photo ops.'
+        }
+      },
+      {
+        time: '10:00 – 21:00',
+        cat: 'all',
+        vi: {
+          title: 'Check-in & Lan tỏa Mạng xã hội',
+          desc: 'Livestream phiên giao lưu nghệ sĩ, khu vực chụp ảnh check-in và thử thách đăng bài kèm hashtag #LifeWearMyCulture.'
+        },
+        en: {
+          title: 'Social Check-in & Content Amplification',
+          desc: 'Livestream of the artist session, photo check-in zone, and UGC hashtag challenge across Facebook, Instagram & TikTok.'
+        }
+      }
+    ];
+
+    // Motif SVG templates for the interactive T-Shirt preview
+    const motifSVGs = {
+      puppet: {
+        vi: 'Múa rối nước • Dân Gian Ký Sự',
+        en: 'Water Puppetry • Dan Gian Ky Su',
+        svg: `<svg viewBox="0 0 80 80" class="w-20 h-20 text-uqRed" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 28 L40 12 L68 28 M18 28 L62 28 M24 28 V42 M56 28 V42"/>
+          <circle cx="40" cy="37" r="6"/>
+          <path d="M33 46 Q40 42 47 46 L49 56 H31 Z"/>
+          <path d="M31 48 L22 44 M49 48 L58 44"/>
+          <path d="M14 62 Q27 57 40 62 T66 62"/>
+          <path d="M22 69 Q31 65 40 69 T58 69"/>
+        </svg>`
+      },
+      pole: {
+        vi: 'Đôi quang gánh • Dân Gian Ký Sự',
+        en: 'Shoulder Poles • Dan Gian Ky Su',
+        svg: `<svg viewBox="0 0 80 80" class="w-20 h-20 text-uqRed" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 30 Q40 20 68 30"/>
+          <path d="M18 29 L12 52 M18 29 L26 52"/>
+          <path d="M10 52 H28 L25 63 H13 Z"/>
+          <path d="M62 29 L54 52 M62 29 L68 52"/>
+          <path d="M52 52 H70 L67 63 H55 Z"/>
+          <path d="M31 24 L40 12 L49 24 Z"/>
+          <path d="M40 26 V58" stroke-dasharray="2 3"/>
+        </svg>`
+      },
+      cyclo: {
+        vi: 'Xe xích lô • Dân Gian Ký Sự',
+        en: 'Cyclo • Dan Gian Ky Su',
+        svg: `<svg viewBox="0 0 80 80" class="w-20 h-20 text-uqRed" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 32 Q24 18 38 22 L38 46 H20 Z"/>
+          <path d="M18 46 L14 54 H38"/>
+          <path d="M38 46 L54 40 L60 56"/>
+          <path d="M46 34 H56"/>
+          <circle cx="26" cy="58" r="10"/>
+          <circle cx="26" cy="58" r="2"/>
+          <circle cx="60" cy="58" r="10"/>
+          <circle cx="60" cy="58" r="2"/>
+        </svg>`
+      }
+    };
+
+    // Render Schedule
+    function renderSchedule() {
+      const container = document.getElementById('timelineList');
+      const filtered = scheduleData.filter(item => currentFilter === 'all' || item.cat === currentFilter);
+      container.innerHTML = filtered.map(item => {
+        const content = item[currentLang];
+        const timeStr = (currentLang === 'en' && item.timeEn) ? item.timeEn : item.time;
+        const badgeStyle = item.highlight
+          ? 'bg-uqRed text-white'
+          : 'bg-uqCream text-uqRed border border-uqBorder';
+        const cardStyle = item.highlight
+          ? 'bg-uqCream border-uqRed/50 shadow-xs'
+          : 'bg-white border-uqBorder';
+        return `
+          <div class="relative">
+            <span class="absolute -left-[31px] top-4 w-3.5 h-3.5 rounded-full ${item.highlight ? 'bg-uqRed ring-4 ring-uqRed/20' : 'bg-white border-2 border-uqRed'}"></span>
+            <div class="rounded-2xl border ${cardStyle} p-4 sm:p-5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold mb-2 ${badgeStyle}">${timeStr}</span>
+              <h3 class="font-display font-bold text-base text-uqCharcoal mb-1">${content.title}</h3>
+              <p class="text-xs sm:text-sm text-uqMuted leading-relaxed">${content.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterSchedule(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.sched-pill').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.className = 'sched-pill px-4 py-2 rounded-full text-xs font-bold bg-uqRed text-white transition';
+        } else {
+          btn.className = 'sched-pill px-4 py-2 rounded-full text-xs font-bold bg-uqCream text-uqCharcoal border border-uqBorder hover:border-uqRed transition';
+        }
+      });
+      renderSchedule();
+    }
+
+    // Interactive UTme! T-Shirt Previewer
+    function selectMotif(motifKey) {
+      currentMotif = motifKey;
+      const container = document.getElementById('tshirt-motif-container');
+      const caption = document.getElementById('previewMotifCaption');
+      const data = motifSVGs[motifKey];
+
+      container.style.opacity = '0';
+      container.style.transform = 'scale(0.92)';
+      setTimeout(() => {
+        container.innerHTML = `
+          ${data.svg}
+          <span class="mt-1 font-display font-extrabold italic text-[9px] tracking-wider text-uqRed uppercase">LIFEWEAR – MY CULTURE</span>
+        `;
+        caption.textContent = data[currentLang];
+        container.style.opacity = '1';
+        container.style.transform = 'scale(1)';
+      }, 140);
+
+      // Update active card border
+      document.querySelectorAll('.motif-card').forEach(card => {
+        card.classList.remove('border-2', 'border-uqRed', 'shadow-xs');
+        card.classList.add('border', 'border-uqBorder');
+      });
+      const activeCard = document.getElementById('card-' + motifKey);
+      if (activeCard) {
+        activeCard.classList.remove('border', 'border-uqBorder');
+        activeCard.classList.add('border-2', 'border-uqRed', 'shadow-xs');
+      }
+    }
+
+    function setShirtColor(color) {
+      currentShirtColor = color;
+      const body = document.getElementById('previewShirtBody');
+      const btnW = document.getElementById('btnShirtWhite');
+      const btnC = document.getElementById('btnShirtCream');
+      if (color === 'white') {
+        body.setAttribute('fill', '#FFFFFF');
+        btnW.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-uqCharcoal shadow-xs transition';
+        btnC.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold text-uqMuted transition';
+      } else {
+        body.setAttribute('fill', '#F4EDE1');
+        btnC.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-uqCharcoal shadow-xs transition';
+        btnW.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold text-uqMuted transition';
+      }
+    }
+
+    // Language Switcher
+    function toggleLanguage() {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      document.documentElement.lang = currentLang;
+
+      document.getElementById('langVi').className = currentLang === 'vi' ? 'text-uqRed' : 'text-uqMuted';
+      document.getElementById('langEn').className = currentLang === 'en' ? 'text-uqRed' : 'text-uqMuted';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.innerHTML = i18n[currentLang][key];
+        }
+      });
+
+      renderSchedule();
+      document.getElementById('previewMotifCaption').textContent = motifSVGs[currentMotif][currentLang];
+    }
+
+    // Copy Hashtags (iFrame-safe)
+    function copyHashtags() {
+      const text = '#LifeWearMyCulture #UTmeDanGianKySu #UNIQLOVietnam';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(i18n[currentLang].toastCopied);
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2400);
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Check-in Submit
+    function handleCheckinSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('ciName').value.trim();
+      const randCode = Math.floor(100 + Math.random() * 900);
+      document.getElementById('passGuestName').textContent = name;
+      document.getElementById('passCode').textContent = `UQ-MC-2027-${randCode}`;
+      document.getElementById('checkinFormView').classList.add('hidden');
+      document.getElementById('checkinPassView').classList.remove('hidden');
+    }
+
+    function resetCheckin() {
+      closeModal('checkinModal');
+      setTimeout(() => {
+        document.getElementById('checkinFormView').classList.remove('hidden');
+        document.getElementById('checkinPassView').classList.add('hidden');
+      }, 200);
+    }
+
+    // Survey Submit
+    function handleSurveySubmit(e) {
+      e.preventDefault();
+      document.getElementById('surveyFormView').classList.add('hidden');
+      document.getElementById('surveyDoneView').classList.remove('hidden');
+    }
+
+    function resetSurvey() {
+      closeModal('surveyModal');
+      setTimeout(() => {
+        document.getElementById('surveyFormView').classList.remove('hidden');
+        document.getElementById('surveyDoneView').classList.add('hidden');
+      }, 200);
+    }
+
+    // Live QR Modal
+    let qrGenerated = false;
+    function openQRModal() {
+      openModal('qrModal');
+      const container = document.getElementById('qrcodeContainer');
+      if (!qrGenerated) {
+        const targetUrl = (window.location.href && window.location.href.startsWith('http'))
+          ? window.location.href
+          : 'https://uniqlo.com/vn/vi/lifewear-my-culture';
+        try {
+          container.innerHTML = '';
+          new QRCode(container, {
+            text: targetUrl,
+            width: 180,
+            height: 180,
+            colorDark: '#1A1A1A',
+            colorLight: '#FAF6F0',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          qrGenerated = true;
+        } catch (err) {
+          container.innerHTML = '<p class="text-xs text-uqMuted p-4">QR Preview Unavailable Offline</p>';
+        }
+      }
+    }
+
+    // Close modals when clicking backdrop
+    ['checkinModal', 'surveyModal', 'qrModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSchedule();
+      selectMotif('puppet');
+    });
+  </script>
+</body>
+</html>
